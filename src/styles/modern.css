@@ -1,0 +1,66 @@
+:root {
+  /* Colors */
+  --color-primary: #8a2be2; /* Blue Violet */
+  --color-secondary: #00bcd4; /* Cyan */
+  --color-background: #1a1a2e; /* Dark Blue */
+  --color-surface: rgba(255, 255, 255, 0.1); /* Transparent White for Glassmorphism */
+  --color-text-light: #e0e0e0;
+  --color-text-dark: #333333;
+  --color-accent: #ff4081; /* Pink Accent */
+
+  /* Fonts */
+  --font-family-primary: 'Poppins', sans-serif;
+  --font-family-secondary: 'Roboto', sans-serif;
+
+  /* Glassmorphism properties */
+  --glass-blur: 10px;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  --glass-border-radius: 15px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-text-light);
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Global styles for modern feel */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-secondary);
+  color: var(--color-text-light);
+}
+
+button {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Glassmorphism base class */
+.glass-effect {
+  background: var(--color-surface);
+  border-radius: var(--glass-border-radius);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}

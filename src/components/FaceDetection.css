@@ -1,0 +1,13 @@
+.face-detection-container {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  margin: 20px auto;
+}
+
+.face-detection-container video,
+.face-detection-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

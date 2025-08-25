@@ -1,0 +1,57 @@
+.favorites-history-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.favorites-section, .history-section {
+  flex: 1;
+  margin: 0 10px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.favorites-section h3, .history-section h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.favorites-section ul, .history-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.favorites-section li, .history-section li {
+  padding: 8px 0;
+  border-bottom: 1px dashed #eee;
+  cursor: pointer;
+}
+
+.favorites-section li:last-child, .history-section li:last-child {
+  border-bottom: none;
+}
+
+.favorites-section li:hover {
+  color: #007bff;
+}
+
+.history-timestamp {
+  font-size: 0.8em;
+  color: #777;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .favorites-history-container {
+    flex-direction: column;
+  }
+
+  .favorites-section, .history-section {
+    margin: 10px 0;
+  }
+}

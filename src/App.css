@@ -1,0 +1,11 @@
+.face-detection-frame {
+  margin-top: 20px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px; /* Adjust as needed */
+  width: 100%;
+  max-width: 500px; /* Adjust as needed */
+  box-sizing: border-box;
+}
