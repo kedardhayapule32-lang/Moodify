@@ -24,7 +24,7 @@ const SentimentAnalysis = ({ onMoodDetected }) => {
   };
 
   return (
-    <div className="sentiment-analysis-container">
+    <div className="sentiment-analysis-container glass-effect">
       <textarea
         placeholder="Enter text to detect mood..."
         value={text}

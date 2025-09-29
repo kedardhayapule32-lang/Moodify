@@ -1,3 +1,53 @@
+.App {
+  text-align: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.App-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.App-header {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.detection-method-toggle button.active {
+  background-color: var(--color-secondary);
+}
+
+.language-selector select {
+  background-color: var(--color-surface);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-secondary);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.content {
+  padding: 20px;
+}
+
+.playlist-section {
+  padding: 20px;
+}
+
+.favorites-history-section {
+  padding: 20px;
+}
+
 .face-detection-frame {
   margin-top: 20px;
   padding: 20px;

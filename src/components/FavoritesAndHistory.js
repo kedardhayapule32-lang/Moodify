@@ -34,7 +34,7 @@ const FavoritesAndHistory = ({ favoriteMoods, favoritePlaylists, history, onSele
         )}
       </section>
 
-      <section className="history-section">
+      <section className="history-section glass-effect">
         <h3>Recently Played</h3>
         {history.length === 0 ? (
           <p>No history yet.</p>

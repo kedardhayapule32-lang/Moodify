@@ -7,7 +7,7 @@ const MoodSelector = ({ onSelectMood }) => {
   return (
     <div className="mood-selector">
       {moods.map((mood) => (
-        <button key={mood} onClick={() => onSelectMood(mood)}>
+        <button key={mood} className="glass-effect" onClick={() => onSelectMood(mood)}>
           {mood}
         </button>
       ))}

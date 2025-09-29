@@ -9,7 +9,7 @@ const FaceDetection = ({ onMoodDetected }) => {
 
   useEffect(() => {
     const loadModels = async () => {
-      await faceapi.tf.setBackend('cpu');
+      await faceapi.tf.setBackend('webgl');
       console.log('Attempting to load face-api.js models...');
       const MODEL_URL = '/models'; // Use relative path directly
       try {
@@ -45,8 +45,7 @@ const FaceDetection = ({ onMoodDetected }) => {
   };
 
   const handleVideoPlay = () => {
-    console.log('Video playing, starting detection interval...');
-    setInterval(async () => {
+    const detectionInterval = setInterval(async () => {
       try {
         if (videoRef.current && canvasRef.current) {
           const detections = await faceapi.detectAllFaces(
@@ -54,18 +53,16 @@ const FaceDetection = ({ onMoodDetected }) => {
             new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.2 })
           ).withFaceLandmarks().withFaceExpressions();
 
-          console.log('Detections:', detections);
+          if (detections.length > 0) {
+            const displaySize = { width: videoRef.current.width, height: videoRef.current.height };
+            faceapi.matchDimensions(canvasRef.current, displaySize);
+            const resizedDetections = faceapi.resizeResults(detections, displaySize);
 
-          const displaySize = { width: videoRef.current.width, height: videoRef.current.height };
-          faceapi.matchDimensions(canvasRef.current, displaySize);
-          const resizedDetections = faceapi.resizeResults(detections, displaySize);
+            canvasRef.current.getContext('2d').clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+            faceapi.draw.drawDetections(canvasRef.current, resizedDetections);
+            faceapi.draw.drawFaceLandmarks(canvasRef.current, resizedDetections);
+            faceapi.draw.drawFaceExpressions(canvasRef.current, resizedDetections);
 
-          canvasRef.current.getContext('2d').clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-          faceapi.draw.drawDetections(canvasRef.current, resizedDetections);
-          faceapi.draw.drawFaceLandmarks(canvasRef.current, resizedDetections);
-          faceapi.draw.drawFaceExpressions(canvasRef.current, resizedDetections);
-
-          if (resizedDetections.length > 0) {
             const expressions = resizedDetections[0].expressions;
             const mood = getMoodFromExpressions(expressions);
             onMoodDetected(mood);
@@ -75,6 +72,10 @@ const FaceDetection = ({ onMoodDetected }) => {
         console.error('Error in face detection interval:', error);
       }
     }, 1000);
+
+    return () => {
+      clearInterval(detectionInterval);
+    };
   };
 
   const getMoodFromExpressions = (expressions) => {

@@ -16,6 +16,10 @@ const Player = ({ song, playlist, onNext, onPrev }) => {
     }
   };
 
+  const onError = (error) => {
+    console.error('YouTube Player Error:', error);
+  };
+
   const handleVolumeChange = (e) => {
     const newVolume = e.target.value;
     setVolume(newVolume);
@@ -30,7 +34,7 @@ const Player = ({ song, playlist, onNext, onPrev }) => {
     }
   }, [player, volume]);
 
-  if (!song) {
+  if (!song || !song.id) {
     return <div className="player-placeholder">Select a song to play</div>;
   }
 
@@ -39,16 +43,17 @@ const Player = ({ song, playlist, onNext, onPrev }) => {
     width: '640',
     playerVars: {
       autoplay: 1,
+      origin: window.location.origin,
     },
   };
 
   return (
-    <div className="player-container">
-      <YouTube videoId={song.id.videoId} opts={opts} onReady={onReady} onStateChange={onStateChange} />
+    <div className="player-container glass-effect">
+      <YouTube videoId={song.id} opts={opts} onReady={onReady} onStateChange={onStateChange} onError={onError} />
       <div className="player-controls">
         <button onClick={onPrev} disabled={!playlist.length}>Prev</button>
-        <button onClick={() => player.playVideo()}>Play</button>
-        <button onClick={() => player.pauseVideo()}>Pause</button>
+        <button onClick={() => player && player.playVideo()}>Play</button>
+        <button onClick={() => player && player.pauseVideo()}>Pause</button>
         <button onClick={onNext} disabled={!playlist.length}>Next</button>
         <div className="volume-control">
           <label>Volume:</label>
@@ -57,7 +62,7 @@ const Player = ({ song, playlist, onNext, onPrev }) => {
       </div>
       <div className="now-playing">
         <h3>Now Playing</h3>
-        <p>{song.snippet.title}</p>
+        <p>{song.name}</p>
       </div>
     </div>
   );

@@ -1,32 +1,22 @@
 .sentiment-analysis-container {
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  max-width: 500px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
+  padding: 20px;
 }
 
 .sentiment-analysis-container textarea {
   width: 100%;
   min-height: 100px;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 15px;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--glass-border-radius);
+  background-color: var(--color-surface);
+  color: var(--color-text-light);
   resize: vertical;
+  font-family: var(--font-family-primary);
 }
 
 .sentiment-analysis-container button {
-  padding: 10px 15px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.sentiment-analysis-container button:hover {
-  background-color: #0056b3;
+  align-self: center;
 }
