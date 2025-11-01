@@ -88,11 +88,15 @@ const FaceDetection = ({ onMoodDetected }) => {
       case 'sad':
         return 'Sad';
       case 'angry':
-        return 'Energetic'; // Mapping angry to energetic for song selection
+        return 'Energetic';
       case 'surprised':
-        return 'Energetic'; // Mapping surprised to energetic
+        return 'Surprise';
       case 'neutral':
-        return 'Calm';
+        return 'Neutral';
+      case 'disgusted':
+        return 'Disgust';
+      case 'fearful':
+        return 'Fearful';
       default:
         return 'Calm';
     }

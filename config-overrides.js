@@ -1,40 +1,29 @@
 const webpack = require('webpack');
 
-module.exports = function override(config, env) {
-    // Add the polyfill for 'crypto'
-    config.resolve.fallback = {
-        ...config.resolve.fallback,
-        'crypto': require.resolve('crypto-browserify'),
-        'fs': false, // 'fs' is a Node.js specific module, not needed in browser
-    };
+module.exports = {
+    webpack: function(config, env) {
+        config.resolve.fallback = {
+            ...config.resolve.fallback,
+            'crypto': require.resolve('crypto-browserify'),
+            'fs': false,
+        };
 
-    // Add a polyfill for 'stream' if needed by other dependencies
-    // config.resolve.fallback = {
-    //     ...config.resolve.fallback,
-    //     'stream': require.resolve('stream-browserify'),
-    // };
+        config.ignoreWarnings = [
+            (warning) =>
+                warning.module &&
+                warning.module.resource.includes('face-api.js') &&
+                warning.message.includes('Failed to parse source map'),
+        ];
 
-    // Add the Webpack plugin for Node.js globals if needed
-    // config.plugins = (
-    //     config.plugins || []
-    // ).concat([
-    //     new webpack.ProvidePlugin({
-    //         process: 'process/browser',
-    //         Buffer: ['buffer', 'Buffer'],
-    //     }),
-    // ]);
-
-    config.ignoreWarnings = [
-        (warning) =>
-            warning.module &&
-            warning.module.resource.includes('face-api.js') &&
-            warning.message.includes('Failed to parse source map'),
-    ];
-
-    config.devServer = {
-        ...config.devServer,
-        port: 3001,
-    };
-
-    return config;
+        return config;
+    },
+    devServer: function(configFunction) {
+        return function(proxy, allowedHost) {
+            const config = configFunction(proxy, allowedHost);
+            config.port = 3001;
+            config.onBeforeSetupMiddleware = undefined;
+            config.onAfterSetupMiddleware = undefined;
+            return config;
+        };
+    }
 };

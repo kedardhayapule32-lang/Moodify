@@ -34,24 +34,49 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
-## Spotify API Credentials
+## Supabase Setup
 
-To use the Spotify API, you need to create your own credentials. Follow these steps:
+**📋 For detailed step-by-step instructions, see [SETUP_INSTRUCTIONS.md](./SETUP_INSTRUCTIONS.md)**
 
-1.  Go to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard/)
-2.  Log in with your Spotify account.
-3.  Click on "Create an App".
-4.  Fill out the form and create the app.
-5.  You will be redirected to the app's dashboard. Here you will find your `Client ID` and `Client Secret`.
-6.  Create a file named `.env` in the root of the project.
-7.  Add the following lines to the `.env` file:
+This project uses Supabase for authentication and user profiles. Quick setup:
 
-    ```
-    REACT_APP_SPOTIFY_CLIENT_ID=YOUR_SPOTIFY_CLIENT_ID
-    REACT_APP_SPOTIFY_CLIENT_SECRET=YOUR_SPOTIFY_CLIENT_SECRET
-    ```
+1. **Create a Supabase Project** at [supabase.com](https://supabase.com)
 
-8.  Replace `YOUR_SPOTIFY_CLIENT_ID` and `YOUR_SPOTIFY_CLIENT_SECRET` with your actual credentials.
+2. **Get Your Credentials:**
+   - Settings → API → Copy `Project URL` and `anon public` key
+
+3. **Create `.env` file** in project root:
+   ```env
+   REACT_APP_SUPABASE_URL=your_project_url
+   REACT_APP_SUPABASE_ANON_KEY=your_anon_key
+   REACT_APP_YOUTUBE_API_KEY=your_youtube_key
+   ```
+
+4. **Run Database Migration:**
+   - Supabase Dashboard → SQL Editor → New Query
+   - Copy/paste contents of `supabase-migration.sql`
+   - Click **RUN**
+
+5. **Refresh Schema Cache (IMPORTANT!):**
+   - In SQL Editor, run: `NOTIFY pgrst, 'reload schema';`
+   - This fixes the "Could not find table in schema cache" error
+
+6. **Restart your dev server:**
+   ```bash
+   npm start
+   ```
+
+**⚠️ Common Issue**: If you see "Could not find the table 'public.profiles' in the schema cache", follow step 5 above to refresh the schema cache.
+
+## YouTube API Setup
+
+To use the YouTube API for fetching songs:
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project or select an existing one
+3. Enable the "YouTube Data API v3"
+4. Create credentials (API Key)
+5. Add the API key to your `.env` file as `REACT_APP_YOUTUBE_API_KEY`
 
 ## Learn More
 

@@ -2,7 +2,7 @@ import React from 'react';
 import './MoodSelector.css';
 
 const MoodSelector = ({ onSelectMood }) => {
-  const moods = ['Happy', 'Sad', 'Energetic', 'Calm'];
+  const moods = ['Happy', 'Sad', 'Energetic', 'Calm', 'Surprise', 'Neutral', 'Disgust', 'Fearful'];
 
   return (
     <div className="mood-selector">
